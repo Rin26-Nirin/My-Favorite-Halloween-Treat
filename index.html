@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>My Favorite Halloween Treat 🎃</title>
+  <title>My Favorite Halloween Treat</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;1,400&family=Noto+Serif+Thai:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-color: #f4efe6;
@@ -15,7 +15,6 @@
       --ink-muted: #6e655f;
       --airmail-red: #c84b31;
       --airmail-blue: #2d4263;
-      --accent-pumpkin: #d97724;
       --border-line: #dfd6c7;
     }
 
@@ -31,7 +30,7 @@
       background-image: radial-gradient(#dcd3c4 1px, transparent 1px);
       background-size: 20px 20px;
       color: var(--ink-main);
-      font-family: 'Lora', serif;
+      font-family: 'Lora', 'Noto Serif Thai', serif;
       min-height: 100dvh;
       display: flex;
       justify-content: center;
@@ -42,21 +41,14 @@
     /* ================= SCREEN 1: AIRMAIL POSTCARD COVER ================= */
     .cover-wrapper {
       width: 100%;
-      max-width: 358px; /* พอดีเป๊ะกับจอ iPhone 13 (390px - padding) */
+      max-width: 358px;
       transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-
-    .cover-wrapper.hidden {
-      opacity: 0;
-      transform: translateY(-20px) scale(0.97);
-      pointer-events: none;
-      display: none;
     }
 
     .delivery-badge {
       text-align: center;
       font-family: 'Courier Prime', monospace;
-      font-size: 12px;
+      font-size: 11px;
       letter-spacing: 1.5px;
       color: var(--airmail-blue);
       margin-bottom: 12px;
@@ -64,7 +56,6 @@
       font-weight: 700;
     }
 
-    /* กรอบลายเส้น Airmail แดง-น้ำเงิน */
     .airmail-border {
       padding: 8px;
       border-radius: 14px;
@@ -90,7 +81,6 @@
       overflow: hidden;
     }
 
-    /* ส่วนหัวไปรษณียบัตร + แสตมป์ */
     .postcard-top {
       display: flex;
       justify-content: space-between;
@@ -98,25 +88,26 @@
       border-bottom: 1.5px solid var(--border-line);
       padding-bottom: 14px;
       margin-bottom: 16px;
+      gap: 8px;
     }
 
     .airmail-tag {
       border: 1.5px solid var(--airmail-blue);
       color: var(--airmail-blue);
       font-family: 'Courier Prime', monospace;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 2px 7px;
       letter-spacing: 1px;
       display: inline-block;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .postcard-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 20px;
+      font-size: 22px;
       font-weight: 700;
-      letter-spacing: 0.5px;
+      line-height: 1.15;
       color: var(--ink-main);
     }
 
@@ -124,26 +115,27 @@
       font-size: 11px;
       color: var(--ink-muted);
       font-family: 'Courier Prime', monospace;
+      margin-top: 4px;
     }
 
-    /* แสตมป์ + ตราประทับไปรษณีย์ */
     .stamp-area {
       position: relative;
       display: flex;
       align-items: center;
+      flex-shrink: 0;
     }
 
     .postmark {
-      width: 58px;
-      height: 58px;
-      border: 1.5px dashed rgba(45, 66, 99, 0.55);
+      width: 54px;
+      height: 54px;
+      border: 1.5px dashed rgba(45, 66, 99, 0.5);
       border-radius: 50%;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       font-family: 'Courier Prime', monospace;
-      font-size: 7.5px;
+      font-size: 7px;
       text-align: center;
       color: rgba(45, 66, 99, 0.75);
       transform: rotate(-14deg);
@@ -154,9 +146,9 @@
     }
 
     .stamp {
-      width: 56px;
-      height: 66px;
-      background: #fdf3e7;
+      width: 54px;
+      height: 64px;
+      background: #f9f3eb;
       border: 2px dotted var(--airmail-red);
       padding: 4px;
       display: flex;
@@ -175,17 +167,17 @@
     }
 
     .stamp-art {
-      font-size: 24px;
+      font-size: 20px;
+      color: var(--airmail-red);
       line-height: 1;
     }
 
     .stamp-date {
       font-family: 'Courier Prime', monospace;
-      font-size: 7.5px;
+      font-size: 7px;
       color: var(--ink-muted);
     }
 
-    /* ส่วนผู้ส่ง - ผู้รับ */
     .address-section {
       display: flex;
       flex-direction: column;
@@ -199,7 +191,7 @@
       background: #faf6ef;
       padding: 10px 12px;
       border-radius: 6px;
-      border-left: 3px solid var(--accent-pumpkin);
+      border-left: 3px solid var(--airmail-blue);
     }
 
     .sender-box strong {
@@ -230,7 +222,6 @@
       color: var(--ink-main);
     }
 
-    /* ช่องรหัสไปรษณีย์ 5 ช่องสไตล์ไปรษณียบัตรไทย */
     .postal-boxes {
       display: flex;
       gap: 6px;
@@ -269,14 +260,14 @@
       align-items: center;
       gap: 8px;
       box-shadow: 0 6px 16px rgba(45, 41, 38, 0.18);
-      transition: transform 0.15s ease, background 0.2s ease;
+      transition: transform 0.15s ease;
     }
 
     .open-btn:active {
       transform: scale(0.97);
     }
 
-    /* ================= SCREEN 2: THAI LETTER LAYOUT ================= */
+    /* ================= SCREEN 2: CLASSIC THAI LETTER LAYOUT ================= */
     .letter-wrapper {
       width: 100%;
       max-width: 358px;
@@ -292,67 +283,98 @@
       transform: translateY(0);
     }
 
+    /* แถบสลับภาษา 3 ภาษา */
+    .lang-switcher {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .lang-btn {
+      background: rgba(255, 253, 249, 0.7);
+      border: 1px solid var(--border-line);
+      color: var(--ink-muted);
+      font-family: 'Courier Prime', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--ink-main);
+      color: #fffdf9;
+      border-color: var(--ink-main);
+      box-shadow: 0 3px 10px rgba(45, 41, 38, 0.15);
+    }
+
     .letter-paper {
       background: var(--card-bg);
       border-radius: 12px;
-      padding: 28px 22px 32px;
+      padding: 30px 22px 34px;
       box-shadow: 0 12px 30px rgba(45, 41, 38, 0.1);
       border: 1px solid var(--border-line);
       position: relative;
     }
 
-    .letter-header-tag {
-      text-align: center;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--accent-pumpkin);
-      padding-bottom: 14px;
-      margin-bottom: 18px;
-      border-bottom: 1px solid var(--border-line);
+    .lang-content {
+      display: none;
+      animation: fadeIn 0.4s ease;
     }
 
-    /* 1. ที่อยู่ผู้เขียน (ชิดขวาบน ตามแบบจดหมายไทย) */
+    .lang-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 1. ที่อยู่ผู้เขียน (ชิดขวาบน) */
     .thai-address {
       text-align: right;
-      font-size: 13px;
+      font-size: 12.5px;
       line-height: 1.55;
       color: var(--ink-muted);
       margin-bottom: 16px;
     }
 
-    /* 2. วัน เดือน ปี ที่เขียน (กึ่งกลางหน้ากระดาษ) */
+    /* 2. วัน เดือน ปี ที่เขียน (กึ่งกลาง) */
     .thai-date {
       text-align: center;
       font-size: 13.5px;
       color: var(--ink-main);
       font-weight: 500;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
     /* 3. คำขึ้นต้น (ชิดซ้าย) */
     .thai-salutation {
       text-align: left;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 20px;
+      font-family: 'Cormorant Garamond', 'Noto Serif Thai', serif;
+      font-size: 19px;
       font-weight: 700;
       color: var(--ink-main);
       margin-bottom: 14px;
     }
 
-    /* 4. เนื้อความจดหมาย (มีระยะย่อหน้าแต่ละย่อหน้า) */
+    /* 4. เนื้อความจดหมาย (มีระยะย่อหน้า) */
     .thai-body p {
       font-size: 14.5px;
-      line-height: 1.75;
+      line-height: 1.8;
       color: var(--ink-main);
-      text-indent: 2em; /* ย่อหน้าแบบจดหมายไทย */
+      text-indent: 2em;
       margin-bottom: 14px;
       text-align: left;
     }
 
-    /* 5. คำลงท้ายและชื่อผู้เขียน (กึ่งกลางหน้ากระดาษ) */
+    /* 5. คำลงท้าย + ชื่อผู้เขียน (กึ่งกลาง) */
     .thai-closing {
-      margin-top: 26px;
+      margin-top: 28px;
       text-align: center;
       font-size: 14.5px;
       line-height: 1.7;
@@ -360,10 +382,10 @@
     }
 
     .thai-signature {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Cormorant Garamond', 'Noto Serif Thai', serif;
       font-size: 21px;
       font-weight: 700;
-      color: var(--accent-pumpkin);
+      color: var(--airmail-red);
       margin-top: 2px;
     }
 
@@ -383,7 +405,7 @@
 </head>
 <body>
 
-  <!-- ================= หน้าปก: ไปรษณียบัตร / จดหมายมาส่ง ================= -->
+  <!-- ================= หน้าปก: ไปรษณียบัตร ================= -->
   <div class="cover-wrapper" id="coverScreen">
     <div class="delivery-badge">✦ Special Delivery • Thailand to Spain ✦</div>
 
@@ -392,7 +414,7 @@
         <div class="postcard-top">
           <div>
             <span class="airmail-tag">AIR MAIL • PAR AVION</span>
-            <div class="postcard-title">POSTCARD</div>
+            <div class="postcard-title">My Favorite<br>Halloween Treat</div>
             <div class="postcard-sub">From my heart to yours</div>
           </div>
 
@@ -402,7 +424,7 @@
             </div>
             <div class="stamp">
               <span class="stamp-country">THAILAND</span>
-              <span class="stamp-art">🎃</span>
+              <span class="stamp-art">✉</span>
               <span class="stamp-date">OCT 31</span>
             </div>
           </div>
@@ -410,16 +432,15 @@
 
         <div class="address-section">
           <div class="sender-box">
-            <strong>FROM (ผู้ส่ง):</strong>
+            <strong>FROM:</strong>
             Rin — Ban Pong, Ratchaburi, Thailand 🇹🇭
           </div>
 
           <div class="recipient-box">
-            <div class="recipient-label">TO (ผู้รับ):</div>
-            <div class="recipient-line">My Favorite Halloween Treat,</div>
-            <div class="recipient-line">Elena — Spain 🇪🇸</div>
+            <div class="recipient-label">TO:</div>
+            <div class="recipient-line">Elena Moyano Gómez,</div>
+            <div class="recipient-line">Spain 🇪🇸</div>
 
-            <!-- ช่องรหัสไปรษณีย์ 5 ช่อง -->
             <div class="postal-boxes">
               <div class="postal-box">3</div>
               <div class="postal-box">1</div>
@@ -438,46 +459,111 @@
     </div>
   </div>
 
-  <!-- ================= ด้านใน: รูปแบบจดหมายไทย ================= -->
+  <!-- ================= ด้านใน: จดหมาย 3 ภาษา ================= -->
   <div class="letter-wrapper" id="letterScreen">
+
+    <!-- ปุ่มเลือกภาษา -->
+    <div class="lang-switcher">
+      <button class="lang-btn active" onclick="switchLang('en', this)">English</button>
+      <button class="lang-btn" onclick="switchLang('es', this)">Español</button>
+      <button class="lang-btn" onclick="switchLang('th', this)">ภาษาไทย</button>
+    </div>
+
     <div class="letter-paper">
-      <div class="letter-header-tag">🎃 My Favorite Halloween Treat 🎃</div>
 
-      <!-- 1. ที่อยู่ผู้เขียน (ชิดขวาบน) -->
-      <div class="thai-address">
-        Ban Pong District,<br>
-        Ratchaburi 70110,<br>
-        Thailand
+      <!-- 1. ENGLISH VERSION -->
+      <div class="lang-content active" id="lang-en">
+        <div class="thai-address">
+          Ban Pong District,<br>
+          Ratchaburi 70110,<br>
+          Thailand
+        </div>
+
+        <div class="thai-date">
+          30 November 2026
+        </div>
+
+        <div class="thai-salutation">
+          Hello Elena, the stranger from a month ago,
+        </div>
+
+        <div class="thai-body">
+          <p>
+            I am so glad that I replied to your message that day, because it brought us to where we are today. Whenever I talk to you, my mind is filled with the word "thank you" over and over again. It might sound a little cheesy, but everything I am saying comes straight from my most genuine feelings. I could never fit my entire definition of who you are to me into this cute little letter—so from this day forward, I will keep reminding you every single day just how special you are.
+          </p>
+          <p>
+            Lastly, thank you for choosing me. Do you know that having you in my life makes me afraid to ever be cruel to myself, because I never want you to feel sad or hurt? I just realized how deeply I have come to like you. If there ever comes a day when you no longer love me, please just tell me—just don't disappear without a word. And thank you for being born for me to love, Elena Moyano Gómez.
+          </p>
+        </div>
+
+        <div class="thai-closing">
+          <div>With all my love,</div>
+          <div class="thai-signature">Rin</div>
+        </div>
       </div>
 
-      <!-- 2. วันที่เขียน (กึ่งกลาง) -->
-      <div class="thai-date">
-        30 November 2026
+      <!-- 2. SPANISH VERSION (SPAIN) -->
+      <div class="lang-content" id="lang-es">
+        <div class="thai-address">
+          Distrito de Ban Pong,<br>
+          Ratchaburi 70110,<br>
+          Tailandia
+        </div>
+
+        <div class="thai-date">
+          30 de noviembre de 2026
+        </div>
+
+        <div class="thai-salutation">
+          Hola Elena, aquella desconocida de hace un mes,
+        </div>
+
+        <div class="thai-body">
+          <p>
+            Me alegro muchísimo de haber respondido a tu mensaje aquel día, porque gracias a eso hoy existimos tú y yo. Cada vez que hablo contigo, en mi cabeza solo resuena la palabra «gracias» una y otra vez. Puede que suene un poco cursi, pero todo lo que digo sale de lo más profundo y sincero de mi corazón. Jamás podría describir todo lo que significas para mí en esta pequeña y linda carta; por eso, a partir de hoy, te recordaré cada día lo increíblemente especial que eres.
+          </p>
+          <p>
+            Por último, gracias por elegirme. ¿Sabes que tenerte en mi vida hace que ya no me atreva a ser cruel conmigo misma, por miedo a que tú te sientas mal? Acabo de darme cuenta de cuánto me gustas. Si algún día dejas de quererme, por favor dímelo, pero no desaparezcas sin más. Y gracias por haber nacido para que yo pueda quererte, Elena Moyano Gómez.
+          </p>
+        </div>
+
+        <div class="thai-closing">
+          <div>Con todo mi cariño,</div>
+          <div class="thai-signature">Rin</div>
+        </div>
       </div>
 
-      <!-- 3. คำขึ้นต้น (ชิดซ้าย) -->
-      <div class="thai-salutation">
-        My dearest Elena,
+      <!-- 3. THAI VERSION -->
+      <div class="lang-content" id="lang-th">
+        <div class="thai-address">
+          อำเภอบ้านโป่ง<br>
+          จังหวัดราชบุรี 70110<br>
+          ประเทศไทย
+        </div>
+
+        <div class="thai-date">
+          30 พฤศจิกายน 2569
+        </div>
+
+        <div class="thai-salutation">
+          สวัสดี เอเลน่าคนแปลกหน้าเมื่อ 1 เดือนที่แล้ว
+        </div>
+
+        <div class="thai-body">
+          <p>
+            ฉันรู้สึกดีใจมากที่ตัวเองตอบกลับข้อความของเธอในวันนั้น ทำให้มีฉันกับเธอในวันนี้ ในหัวของฉันเวลาที่ได้คุยกับเธอ มันมีแต่คำว่าขอบคุณซ้ำแล้วซ้ำเล่า มันอาจจะดูเลี่ยนไปหน่อย แต่ว่าที่ฉันพูดน่ะ ฉันพูดออกมาจากความรู้สึกเนื้อแท้ของฉันเลย คำนิยามที่ฉันมีต่อเธอ ฉันไม่สามารถบรรยายออกมาได้หมดผ่านจดหมายน่ารักๆ อันนี้หรอก เพราะงั้น ฉันจะคอยบอกเธอทุกวันเลยนับจากนี้ ว่าเธอเป็นคนที่พิเศษขนาดไหน
+          </p>
+          <p>
+            สุดท้ายนี้ ขอบคุณที่เลือกฉัน เธอรู้มั้ยว่าการที่มีเธอ มันทำให้ฉันไม่กล้าจะใจร้ายกับตัวเองเลย เพราะกลัวว่าเธอจะรู้สึกไม่ดี ฉันก็เพิ่งมารู้ตัว ว่าฉันชอบเธอตั้งขนาดนี้แล้วสินะ ถ้าวันไหนเธอไม่รักกันแล้ว ช่วยบอกฉัน อย่าหายไปดื้อๆ ก็พอ แล้วก็ ขอบคุณที่เกิดมาให้ฉันรักนะ Elena Moyano Gómez
+          </p>
+        </div>
+
+        <div class="thai-closing">
+          <div>ด้วยรักทั้งหมดที่มี</div>
+          <div class="thai-signature">ริน</div>
+        </div>
       </div>
 
-      <!-- 4. เนื้อความจดหมาย (แก้ข้อความในแท็ก <p> ด้านล่างนี้ได้เลยค่ะ) -->
-      <div class="thai-body">
-        <p>
-          [ย่อหน้า 1 — เกริ่นนำ] This is where your first paragraph goes. You can start by greeting her and telling her why you wanted to write this little letter for her today.
-        </p>
-        <p>
-          [ย่อหน้า 2 — เนื้อหาหลัก] This is where your main message goes. Write about anything in your heart—like how happy you are since that Halloween night on October 31st when you two first talked.
-        </p>
-        <p>
-          [ย่อหน้า 3 — สรุปและอวยพร] This is where your closing paragraph goes. Remind her to rest well, take care of herself, and know that someone in Thailand is always thinking of her.
-        </p>
-      </div>
-
-      <!-- 5. คำลงท้าย + ชื่อผู้เขียน (กึ่งกลาง) -->
-      <div class="thai-closing">
-        <div>With all my love,</div>
-        <div class="thai-signature">Rin</div>
-      </div>
     </div>
 
     <button class="back-btn" onclick="closeLetter()">← View Postcard Cover</button>
@@ -516,6 +602,14 @@
           cover.style.transform = 'translateY(0) scale(1)';
         });
       }, 450);
+    }
+
+    function switchLang(lang, btn) {
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.lang-content').forEach(c => c.classList.remove('active'));
+      document.getElementById('lang-' + lang).classList.add('active');
     }
   </script>
 </body>
