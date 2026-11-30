@@ -6,7 +6,7 @@
   <title>My Favorite Halloween Treat</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;1,400&family=Noto+Serif+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;1,400&family=Sarabun:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-color: #f4efe6;
@@ -30,7 +30,7 @@
       background-image: radial-gradient(#dcd3c4 1px, transparent 1px);
       background-size: 20px 20px;
       color: var(--ink-main);
-      font-family: 'Lora', 'Noto Serif Thai', serif;
+      font-family: 'Lora', 'Sarabun', serif;
       min-height: 100dvh;
       display: flex;
       justify-content: center;
@@ -283,7 +283,6 @@
       transform: translateY(0);
     }
 
-    /* แถบสลับภาษา 3 ภาษา */
     .lang-switcher {
       display: flex;
       justify-content: center;
@@ -295,7 +294,7 @@
       background: rgba(255, 253, 249, 0.7);
       border: 1px solid var(--border-line);
       color: var(--ink-muted);
-      font-family: 'Courier Prime', monospace;
+      font-family: 'Courier Prime', 'Sarabun', monospace;
       font-size: 12px;
       font-weight: 700;
       padding: 6px 14px;
@@ -334,7 +333,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* 1. ที่อยู่ผู้เขียน (ชิดขวาบน) */
     .thai-address {
       text-align: right;
       font-size: 12.5px;
@@ -343,7 +341,6 @@
       margin-bottom: 16px;
     }
 
-    /* 2. วัน เดือน ปี ที่เขียน (กึ่งกลาง) */
     .thai-date {
       text-align: center;
       font-size: 13.5px;
@@ -352,17 +349,15 @@
       margin-bottom: 22px;
     }
 
-    /* 3. คำขึ้นต้น (ชิดซ้าย) */
     .thai-salutation {
       text-align: left;
-      font-family: 'Cormorant Garamond', 'Noto Serif Thai', serif;
+      font-family: 'Cormorant Garamond', serif;
       font-size: 19px;
       font-weight: 700;
       color: var(--ink-main);
       margin-bottom: 14px;
     }
 
-    /* 4. เนื้อความจดหมาย (มีระยะย่อหน้า) */
     .thai-body p {
       font-size: 14.5px;
       line-height: 1.8;
@@ -372,7 +367,6 @@
       text-align: left;
     }
 
-    /* 5. คำลงท้าย + ชื่อผู้เขียน (กึ่งกลาง) */
     .thai-closing {
       margin-top: 28px;
       text-align: center;
@@ -382,11 +376,48 @@
     }
 
     .thai-signature {
-      font-family: 'Cormorant Garamond', 'Noto Serif Thai', serif;
+      font-family: 'Cormorant Garamond', serif;
       font-size: 21px;
       font-weight: 700;
       color: var(--airmail-red);
       margin-top: 2px;
+    }
+
+    /* ฟอนต์สารบัญเรียบหรูสำหรับจดหมายภาษาไทย */
+    #lang-th,
+    #lang-th .thai-salutation,
+    #lang-th .thai-signature {
+      font-family: 'Sarabun', sans-serif;
+    }
+
+    #lang-th .thai-address {
+      font-size: 14.5px;
+      line-height: 1.55;
+    }
+
+    #lang-th .thai-date {
+      font-size: 15.5px;
+    }
+
+    #lang-th .thai-salutation {
+      font-size: 17.5px;
+      font-weight: 600;
+    }
+
+    #lang-th .thai-body p {
+      font-size: 16.5px;
+      line-height: 1.75;
+      font-weight: 400;
+    }
+
+    #lang-th .thai-closing {
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    #lang-th .thai-signature {
+      font-size: 18.5px;
+      font-weight: 600;
     }
 
     .back-btn {
@@ -407,7 +438,7 @@
 
   <!-- ================= หน้าปก: ไปรษณียบัตร ================= -->
   <div class="cover-wrapper" id="coverScreen">
-    <div class="delivery-badge">✦ Special Delivery • Thailand to Spain ✦</div>
+    <div class="delivery-badge">✦ Special Delivery • Ban Pong to Seville ✦</div>
 
     <div class="airmail-border">
       <div class="postcard">
@@ -439,14 +470,14 @@
           <div class="recipient-box">
             <div class="recipient-label">TO:</div>
             <div class="recipient-line">Elena Moyano Gómez,</div>
-            <div class="recipient-line">Spain 🇪🇸</div>
+            <div class="recipient-line">Seville, Spain 🇪🇸</div>
 
             <div class="postal-boxes">
-              <div class="postal-box">3</div>
-              <div class="postal-box">1</div>
+              <div class="postal-box">4</div>
               <div class="postal-box">1</div>
               <div class="postal-box">0</div>
-              <div class="postal-box">♥</div>
+              <div class="postal-box">0</div>
+              <div class="postal-box">1</div>
             </div>
           </div>
         </div>
@@ -462,7 +493,6 @@
   <!-- ================= ด้านใน: จดหมาย 3 ภาษา ================= -->
   <div class="letter-wrapper" id="letterScreen">
 
-    <!-- ปุ่มเลือกภาษา -->
     <div class="lang-switcher">
       <button class="lang-btn active" onclick="switchLang('en', this)">English</button>
       <button class="lang-btn" onclick="switchLang('es', this)">Español</button>
