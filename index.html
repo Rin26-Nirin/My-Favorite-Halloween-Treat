@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>My Favorite Halloween Treat 🎃</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #f4efe6;
+      --card-bg: #fffdf9;
+      --ink-main: #2d2926;
+      --ink-muted: #6e655f;
+      --airmail-red: #c84b31;
+      --airmail-blue: #2d4263;
+      --accent-pumpkin: #d97724;
+      --border-line: #dfd6c7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      background-image: radial-gradient(#dcd3c4 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--ink-main);
+      font-family: 'Lora', serif;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 16px;
+    }
+
+    /* ================= SCREEN 1: AIRMAIL POSTCARD COVER ================= */
+    .cover-wrapper {
+      width: 100%;
+      max-width: 358px; /* พอดีเป๊ะกับจอ iPhone 13 (390px - padding) */
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .cover-wrapper.hidden {
+      opacity: 0;
+      transform: translateY(-20px) scale(0.97);
+      pointer-events: none;
+      display: none;
+    }
+
+    .delivery-badge {
+      text-align: center;
+      font-family: 'Courier Prime', monospace;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      color: var(--airmail-blue);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    /* กรอบลายเส้น Airmail แดง-น้ำเงิน */
+    .airmail-border {
+      padding: 8px;
+      border-radius: 14px;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--airmail-red),
+        var(--airmail-red) 12px,
+        #ffffff 12px,
+        #ffffff 22px,
+        var(--airmail-blue) 22px,
+        var(--airmail-blue) 34px,
+        #ffffff 34px,
+        #ffffff 44px
+      );
+      box-shadow: 0 14px 32px rgba(45, 41, 38, 0.14);
+    }
+
+    .postcard {
+      background: var(--card-bg);
+      border-radius: 8px;
+      padding: 20px 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ส่วนหัวไปรษณียบัตร + แสตมป์ */
+    .postcard-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1.5px solid var(--border-line);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+
+    .airmail-tag {
+      border: 1.5px solid var(--airmail-blue);
+      color: var(--airmail-blue);
+      font-family: 'Courier Prime', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      letter-spacing: 1px;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+
+    .postcard-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--ink-main);
+    }
+
+    .postcard-sub {
+      font-size: 11px;
+      color: var(--ink-muted);
+      font-family: 'Courier Prime', monospace;
+    }
+
+    /* แสตมป์ + ตราประทับไปรษณีย์ */
+    .stamp-area {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .postmark {
+      width: 58px;
+      height: 58px;
+      border: 1.5px dashed rgba(45, 66, 99, 0.55);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Courier Prime', monospace;
+      font-size: 7.5px;
+      text-align: center;
+      color: rgba(45, 66, 99, 0.75);
+      transform: rotate(-14deg);
+      margin-right: -12px;
+      z-index: 2;
+      line-height: 1.2;
+      pointer-events: none;
+    }
+
+    .stamp {
+      width: 56px;
+      height: 66px;
+      background: #fdf3e7;
+      border: 2px dotted var(--airmail-red);
+      padding: 4px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    .stamp-country {
+      font-family: 'Courier Prime', monospace;
+      font-size: 7px;
+      font-weight: 700;
+      color: var(--airmail-red);
+      letter-spacing: 0.5px;
+    }
+
+    .stamp-art {
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .stamp-date {
+      font-family: 'Courier Prime', monospace;
+      font-size: 7.5px;
+      color: var(--ink-muted);
+    }
+
+    /* ส่วนผู้ส่ง - ผู้รับ */
+    .address-section {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sender-box {
+      font-family: 'Courier Prime', monospace;
+      font-size: 12px;
+      color: var(--ink-muted);
+      background: #faf6ef;
+      padding: 10px 12px;
+      border-radius: 6px;
+      border-left: 3px solid var(--accent-pumpkin);
+    }
+
+    .sender-box strong {
+      color: var(--ink-main);
+      display: block;
+      font-size: 11px;
+      margin-bottom: 2px;
+    }
+
+    .recipient-box {
+      padding: 4px 2px;
+    }
+
+    .recipient-label {
+      font-family: 'Courier Prime', monospace;
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .recipient-line {
+      border-bottom: 1px dashed #c8bead;
+      padding: 6px 0 4px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--ink-main);
+    }
+
+    /* ช่องรหัสไปรษณีย์ 5 ช่องสไตล์ไปรษณียบัตรไทย */
+    .postal-boxes {
+      display: flex;
+      gap: 6px;
+      margin-top: 12px;
+      justify-content: flex-end;
+    }
+
+    .postal-box {
+      width: 24px;
+      height: 28px;
+      border: 1.5px solid var(--airmail-red);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Courier Prime', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--airmail-red);
+    }
+
+    .open-btn {
+      margin-top: 20px;
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      background: var(--ink-main);
+      color: #fffdf9;
+      font-family: 'Lora', serif;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 16px rgba(45, 41, 38, 0.18);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .open-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* ================= SCREEN 2: THAI LETTER LAYOUT ================= */
+    .letter-wrapper {
+      width: 100%;
+      max-width: 358px;
+      display: none;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .letter-wrapper.visible {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .letter-paper {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 28px 22px 32px;
+      box-shadow: 0 12px 30px rgba(45, 41, 38, 0.1);
+      border: 1px solid var(--border-line);
+      position: relative;
+    }
+
+    .letter-header-tag {
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent-pumpkin);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-line);
+    }
+
+    /* 1. ที่อยู่ผู้เขียน (ชิดขวาบน ตามแบบจดหมายไทย) */
+    .thai-address {
+      text-align: right;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+    }
+
+    /* 2. วัน เดือน ปี ที่เขียน (กึ่งกลางหน้ากระดาษ) */
+    .thai-date {
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--ink-main);
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    /* 3. คำขึ้นต้น (ชิดซ้าย) */
+    .thai-salutation {
+      text-align: left;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink-main);
+      margin-bottom: 14px;
+    }
+
+    /* 4. เนื้อความจดหมาย (มีระยะย่อหน้าแต่ละย่อหน้า) */
+    .thai-body p {
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: var(--ink-main);
+      text-indent: 2em; /* ย่อหน้าแบบจดหมายไทย */
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    /* 5. คำลงท้ายและชื่อผู้เขียน (กึ่งกลางหน้ากระดาษ) */
+    .thai-closing {
+      margin-top: 26px;
+      text-align: center;
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: var(--ink-main);
+    }
+
+    .thai-signature {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--accent-pumpkin);
+      margin-top: 2px;
+    }
+
+    .back-btn {
+      margin-top: 16px;
+      background: transparent;
+      border: none;
+      color: var(--ink-muted);
+      font-family: 'Courier Prime', monospace;
+      font-size: 12px;
+      width: 100%;
+      text-align: center;
+      cursor: pointer;
+      padding: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= หน้าปก: ไปรษณียบัตร / จดหมายมาส่ง ================= -->
+  <div class="cover-wrapper" id="coverScreen">
+    <div class="delivery-badge">✦ Special Delivery • Thailand to Spain ✦</div>
+
+    <div class="airmail-border">
+      <div class="postcard">
+        <div class="postcard-top">
+          <div>
+            <span class="airmail-tag">AIR MAIL • PAR AVION</span>
+            <div class="postcard-title">POSTCARD</div>
+            <div class="postcard-sub">From my heart to yours</div>
+          </div>
+
+          <div class="stamp-area">
+            <div class="postmark">
+              THAILAND<br>31.10.26<br>BAN PONG
+            </div>
+            <div class="stamp">
+              <span class="stamp-country">THAILAND</span>
+              <span class="stamp-art">🎃</span>
+              <span class="stamp-date">OCT 31</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="address-section">
+          <div class="sender-box">
+            <strong>FROM (ผู้ส่ง):</strong>
+            Rin — Ban Pong, Ratchaburi, Thailand 🇹🇭
+          </div>
+
+          <div class="recipient-box">
+            <div class="recipient-label">TO (ผู้รับ):</div>
+            <div class="recipient-line">My Favorite Halloween Treat,</div>
+            <div class="recipient-line">Elena — Spain 🇪🇸</div>
+
+            <!-- ช่องรหัสไปรษณีย์ 5 ช่อง -->
+            <div class="postal-boxes">
+              <div class="postal-box">3</div>
+              <div class="postal-box">1</div>
+              <div class="postal-box">1</div>
+              <div class="postal-box">0</div>
+              <div class="postal-box">♥</div>
+            </div>
+          </div>
+        </div>
+
+        <button class="open-btn" onclick="openLetter()">
+          <span>Tap to Open Letter</span>
+          <span>✉️</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ด้านใน: รูปแบบจดหมายไทย ================= -->
+  <div class="letter-wrapper" id="letterScreen">
+    <div class="letter-paper">
+      <div class="letter-header-tag">🎃 My Favorite Halloween Treat 🎃</div>
+
+      <!-- 1. ที่อยู่ผู้เขียน (ชิดขวาบน) -->
+      <div class="thai-address">
+        Ban Pong District,<br>
+        Ratchaburi 70110,<br>
+        Thailand
+      </div>
+
+      <!-- 2. วันที่เขียน (กึ่งกลาง) -->
+      <div class="thai-date">
+        30 November 2026
+      </div>
+
+      <!-- 3. คำขึ้นต้น (ชิดซ้าย) -->
+      <div class="thai-salutation">
+        My dearest Elena,
+      </div>
+
+      <!-- 4. เนื้อความจดหมาย (แก้ข้อความในแท็ก <p> ด้านล่างนี้ได้เลยค่ะ) -->
+      <div class="thai-body">
+        <p>
+          [ย่อหน้า 1 — เกริ่นนำ] This is where your first paragraph goes. You can start by greeting her and telling her why you wanted to write this little letter for her today.
+        </p>
+        <p>
+          [ย่อหน้า 2 — เนื้อหาหลัก] This is where your main message goes. Write about anything in your heart—like how happy you are since that Halloween night on October 31st when you two first talked.
+        </p>
+        <p>
+          [ย่อหน้า 3 — สรุปและอวยพร] This is where your closing paragraph goes. Remind her to rest well, take care of herself, and know that someone in Thailand is always thinking of her.
+        </p>
+      </div>
+
+      <!-- 5. คำลงท้าย + ชื่อผู้เขียน (กึ่งกลาง) -->
+      <div class="thai-closing">
+        <div>With all my love,</div>
+        <div class="thai-signature">Rin</div>
+      </div>
+    </div>
+
+    <button class="back-btn" onclick="closeLetter()">← View Postcard Cover</button>
+  </div>
+
+  <script>
+    function openLetter() {
+      const cover = document.getElementById('coverScreen');
+      const letter = document.getElementById('letterScreen');
+
+      cover.style.opacity = '0';
+      cover.style.transform = 'translateY(-20px) scale(0.97)';
+
+      setTimeout(() => {
+        cover.style.display = 'none';
+        letter.style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        requestAnimationFrame(() => {
+          letter.classList.add('visible');
+        });
+      }, 450);
+    }
+
+    function closeLetter() {
+      const cover = document.getElementById('coverScreen');
+      const letter = document.getElementById('letterScreen');
+
+      letter.classList.remove('visible');
+
+      setTimeout(() => {
+        letter.style.display = 'none';
+        cover.style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        requestAnimationFrame(() => {
+          cover.style.opacity = '1';
+          cover.style.transform = 'translateY(0) scale(1)';
+        });
+      }, 450);
+    }
+  </script>
+</body>
+</html>
