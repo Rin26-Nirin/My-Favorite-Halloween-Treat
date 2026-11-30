@@ -283,21 +283,27 @@
       transform: translateY(0);
     }
 
+    .top-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 6px;
+    }
+
     .lang-switcher {
       display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 14px;
+      gap: 6px;
     }
 
     .lang-btn {
-      background: rgba(255, 253, 249, 0.7);
+      background: rgba(255, 253, 249, 0.75);
       border: 1px solid var(--border-line);
       color: var(--ink-muted);
       font-family: 'Courier Prime', 'Sarabun', monospace;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 6px 14px;
+      padding: 6px 11px;
       border-radius: 20px;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -308,6 +314,28 @@
       color: #fffdf9;
       border-color: var(--ink-main);
       box-shadow: 0 3px 10px rgba(45, 41, 38, 0.15);
+    }
+
+    /* ปุ่มควบคุมเพลง */
+    .music-btn {
+      background: rgba(255, 253, 249, 0.85);
+      border: 1px solid var(--border-line);
+      color: var(--ink-main);
+      font-family: 'Courier Prime', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s ease;
+    }
+
+    .music-btn.playing {
+      border-color: var(--airmail-red);
+      color: var(--airmail-red);
     }
 
     .letter-paper {
@@ -436,6 +464,9 @@
 </head>
 <body>
 
+  <!-- ไฟล์เสียงเพลงประกอบ (ตรงกับไฟล์ song.mp3.m4a ที่อัปโหลดไว้) -->
+  <audio id="bgMusic" src="song.mp3.m4a" loop preload="auto"></audio>
+
   <!-- ================= หน้าปก: ไปรษณียบัตร ================= -->
   <div class="cover-wrapper" id="coverScreen">
     <div class="delivery-badge">✦ Special Delivery • Ban Pong to Seville ✦</div>
@@ -493,10 +524,17 @@
   <!-- ================= ด้านใน: จดหมาย 3 ภาษา ================= -->
   <div class="letter-wrapper" id="letterScreen">
 
-    <div class="lang-switcher">
-      <button class="lang-btn active" onclick="switchLang('en', this)">English</button>
-      <button class="lang-btn" onclick="switchLang('es', this)">Español</button>
-      <button class="lang-btn" onclick="switchLang('th', this)">ภาษาไทย</button>
+    <div class="top-controls">
+      <div class="lang-switcher">
+        <button class="lang-btn active" onclick="switchLang('en', this)">English</button>
+        <button class="lang-btn" onclick="switchLang('es', this)">Español</button>
+        <button class="lang-btn" onclick="switchLang('th', this)">ภาษาไทย</button>
+      </div>
+
+      <button class="music-btn" id="musicToggle" onclick="toggleMusic()">
+        <span id="musicIcon">♪</span>
+        <span id="musicText">Play</span>
+      </button>
     </div>
 
     <div class="letter-paper">
@@ -600,9 +638,49 @@
   </div>
 
   <script>
+    const bgMusic = document.getElementById('bgMusic');
+    const musicToggle = document.getElementById('musicToggle');
+    const musicText = document.getElementById('musicText');
+    let fadeInterval = null;
+
+    function fadeInAudio(audio) {
+      clearInterval(fadeInterval);
+      audio.volume = 0;
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          musicToggle.classList.add('playing');
+          musicText.textContent = 'Pause';
+          fadeInterval = setInterval(() => {
+            if (audio.volume < 0.75) {
+              audio.volume = Math.min(0.75, audio.volume + 0.05);
+            } else {
+              clearInterval(fadeInterval);
+            }
+          }, 120);
+        }).catch(() => {
+          musicToggle.classList.remove('playing');
+          musicText.textContent = 'Play';
+        });
+      }
+    }
+
+    function toggleMusic() {
+      if (bgMusic.paused) {
+        fadeInAudio(bgMusic);
+      } else {
+        clearInterval(fadeInterval);
+        bgMusic.pause();
+        musicToggle.classList.remove('playing');
+        musicText.textContent = 'Play';
+      }
+    }
+
     function openLetter() {
       const cover = document.getElementById('coverScreen');
       const letter = document.getElementById('letterScreen');
+
+      fadeInAudio(bgMusic);
 
       cover.style.opacity = '0';
       cover.style.transform = 'translateY(-20px) scale(0.97)';
