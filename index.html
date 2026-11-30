@@ -316,7 +316,6 @@
       box-shadow: 0 3px 10px rgba(45, 41, 38, 0.15);
     }
 
-    /* ปุ่มควบคุมเพลง */
     .music-btn {
       background: rgba(255, 253, 249, 0.85);
       border: 1px solid var(--border-line);
@@ -411,7 +410,6 @@
       margin-top: 2px;
     }
 
-    /* ฟอนต์สารบัญเรียบหรูสำหรับจดหมายภาษาไทย */
     #lang-th,
     #lang-th .thai-salutation,
     #lang-th .thai-signature {
@@ -464,7 +462,6 @@
 </head>
 <body>
 
-  <!-- ไฟล์เสียงเพลงประกอบ (ตรงกับไฟล์ song.mp3.m4a ที่อัปโหลดไว้) -->
   <audio id="bgMusic" src="song.mp3.m4a" loop preload="auto"></audio>
 
   <!-- ================= หน้าปก: ไปรษณียบัตร ================= -->
@@ -643,6 +640,13 @@
     const musicText = document.getElementById('musicText');
     let fadeInterval = null;
 
+    function pauseMusic() {
+      clearInterval(fadeInterval);
+      bgMusic.pause();
+      musicToggle.classList.remove('playing');
+      musicText.textContent = 'Play';
+    }
+
     function fadeInAudio(audio) {
       clearInterval(fadeInterval);
       audio.volume = 0;
@@ -669,12 +673,22 @@
       if (bgMusic.paused) {
         fadeInAudio(bgMusic);
       } else {
-        clearInterval(fadeInterval);
-        bgMusic.pause();
-        musicToggle.classList.remove('playing');
-        musicText.textContent = 'Play';
+        pauseMusic();
       }
     }
+
+    // หยุดเพลงอัตโนมัติเมื่อออกจากแท็บ / สลับไปแอปอื่น / พับหน้าจอ
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && !bgMusic.paused) {
+        pauseMusic();
+      }
+    });
+
+    window.addEventListener('pagehide', () => {
+      if (!bgMusic.paused) {
+        pauseMusic();
+      }
+    });
 
     function openLetter() {
       const cover = document.getElementById('coverScreen');
